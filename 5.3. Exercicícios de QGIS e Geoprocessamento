@@ -1,0 +1,18 @@
+Exercicícios de QGIS e Geoprocessamento 
+
+Nível Objetivo
+
+1 (Fundamentos) abrir QGIS , carregar camada vetorial (paradas) e raster, abrir tabela de atributos, selecionar por atributo. 
+
+2 (Estilização) Alterar simbologia de pontos, linhas e polígonos. Criar regras  d simbologia (ex.: paradas com X sem abrigo). Ativar e ajustar rótulos.
+
+3 (Edição) Criar nova camada (ponto, linha, polígono). Adicionar/mover/excluir pontos. Editar vértices. Unir ou dividir linhas.
+
+4 (Medições e consultas) Medir distâncias entre paradas. Medir extensão de linha e área do polígono. Filtrar linhas por comprimento (>10 km). Selecionar paradas em raio de 300m de um ponto.
+
+5 (Geoprocessamento Básico) Criar buffer de 300m em paradas. Fazer interseção entre paradas e R.A. Gerar tabela de paradas por 
+RA. Realizar união espacial (spatial join).
+
+6 (Ánalises Espaciais Aplicadas) Selecionar paradas  em 300m de escolas (simuladas). Quantificar paradas próximas . Identificar áreas sem corbertura de linhas (deserto de transporte). Compara distância reta X distância viária.
+
+7 (Mini Projeto Final) Criar mapa temático (linhas, paradas, RA, ciclovias, buffers). Ajustar layout (legenda, escala, título). Exportar mapa em PNG e PDF. Redigir descrição do mapa.
