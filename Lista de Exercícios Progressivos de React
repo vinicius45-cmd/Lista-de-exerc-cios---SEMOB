@@ -1,0 +1,38 @@
+Lista de Exercícios Progressivos de React
+
+
+
+Fase Nível 1 (iniciante)
+
+Exercícios Principais:
+Criar projeto, limpar padrão, criar componentes (Header, Footer, Home), usar props (Cards), e criar estado simples com useState (contador de lista dinânmica).
+
+Objetivo Final da Lista:
+Entender a estrutura base de uma SPA e o domínio do estado loca.
+
+
+Fase Nível 2 (intermediário)
+
+Exercícios Principais:
+Introduzir useEffect (ciclo de vida). criar requisição simples (Fetch), tratar estados de carregamento/erro. Criar camada de serviços
+(src/services/). Criar camada de formulário simples (estado controlado).
+
+Objetivo Final da Lista:
+Fluxo completo de consumo de APIs reais e organização de pastas.
+
+
+Fase Nível 3 (Avançado Inicial)
+
+Exercícios Principais:
+Criar tela "Linhas de Ônibus" (LineList), consumindo data.json local (dados de mobilidade). Exibir detalhes ao clicar (paradas). Reoganizar o projeto na estrutura de pastas recomendadas (components/,pages/,etc.).
+
+Objetivo Final da Lista:
+Começar a trabalhar com dados reais de mobilidade, estado composto e padrões de desenvolvimento .
+
+
+Fase Nível 4 (Meta do treinamento)
+.
+Instalar e configurar React-Leaflet e Leaflet. Criar mapa centrado em Brasília . Carregar paradas do JSON como marcadores. Adicionar Polyline para rota. Criar navegação simples (clicar na linha ⮕ centralizar no mapa).
+
+Objetivo Final da Lista:
+Montar uma SPA completa e funcional com mapa interativo e consumo de dados externos, similar aos sistemas da Semob.
