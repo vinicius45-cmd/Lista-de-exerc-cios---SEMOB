@@ -1,0 +1,189 @@
+Essa é uma trilha de aprendizado excelente e muito bem estruturada. Ela cobre desde a "alfabetização" no SIG até a capacidade de gerar produtos cartográficos para tomada de decisão.
+
+Para te ajudar a praticar, preparei um guia rápido de comandos e fluxos para cada nível. Imagine que estamos trabalhando com dados de transporte de uma cidade real:
+
+🟢 Nível 1 & 2: O Básico e a Estética
+Aqui o foco é navegação e visualização. O QGIS é visual, então a simbologia correta conta uma história.
+
+Dica Pro (Nível 2): Para criar a regra "Paradas sem abrigo", use o Gerador de Expressões na simbologia baseada em regras: "shelter" = 'no'.
+
+Rótulos: Use a opção "Obstáculos" para evitar que o nome da rua fique em cima do símbolo da parada.
+
+🟡 Nível 3 & 4: Mão na Massa e Precisão
+A edição vetorial exige atenção à Aderência (Snapping). Sem ela, suas linhas e polígonos não se conectam perfeitamente.
+
+Operação	Ferramenta / Caminho
+Criar Camada	Camada > Criar Camada > Nova Camada GeoPackage (recomendado).
+Editar Vértices	Ferramenta de Vértices (ícone de nó com seta).
+Selecionar por Raio	Selecionar por Localização (ou use a ferramenta de seleção circular na barra de ferramentas).
+Filtrar Linhas	Botão direito na camada > Filtro > "length" > 10000 (em metros).
+🟠 Nível 5 & 6: O Coração do Geoprocessamento
+Aqui você deixa de apenas "ver" o mapa e passa a "gerar novos dados".
+
+O Fluxo da Interseção (Nível 5)
+Para saber quantas paradas há em cada Região Administrativa (RA):
+
+Vetor > Geoprocessamento > Interseção.
+
+Input: Paradas; Overlap: RA.
+
+O resultado será uma nova camada de pontos, onde cada ponto agora "sabe" em qual RA ele está (os atributos foram unidos).
+
+Análise de Deserto de Transporte (Nível 6)
+Gere um Buffer de 300m ao redor de todas as paradas.
+
+Use a ferramenta Dissolver no buffer para criar uma mancha única de cobertura.
+
+Use a ferramenta Diferença: (Área Urbana Total) - (Área do Buffer Dissolvido).
+
+O que sobrar são os "desertos" sem cobertura.
+
+🔴 Nível 7: O Gran Finale (Layout de Mapa)
+O mapa final deve ser lido por qualquer pessoa, não apenas técnicos.
+
+Layout de Impressão (Ctrl+P): É um ambiente separado do mapa principal.
+
+Elementos Obrigatórios: Título claro, Legenda organizada, Escala Gráfica, Seta Norte e Fonte dos Dados.
+
+Dica de Exportação: Para PDF, certifique-se de marcar "Exportar como vetores" para manter a qualidade infinita do zoom.
+
+Próximo Passo Sugerido
+Você já tem os dados (SHP/GeoPackage) para praticar? Se não, eu posso te orientar sobre como baixar dados abertos do OpenStreetMap diretamente pelo QGIS usando o plugin QuickOSM para você começar o Nível 1 agora mesmo.
+
+Gostaria que eu explicasse como usar o QuickOSM para baixar as paradas de ônibus da sua cidade?
+
+
+como eu faço esse projeto desde o início ?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Para fazer esse projeto do zero, o segredo é não tentar fazer tudo de uma vez. Vamos dividir em Preparação, Execução e Finalização.
+
+Vou te guiar pelo caminho mais profissional atualmente: o uso de Dados Abertos (OpenStreetMap) e o formato GeoPackage.
+
+🛠️ Passo 0: Preparação do Terreno
+Antes de abrir o software, organize sua pasta de projeto:
+
+projeto_transporte/
+
+dados/ (onde ficarão os vetores)
+
+raster/ (mapas de fundo ou imagens de satélite)
+
+saida/ (seus mapas exportados em PDF/PNG)
+
+1. Obter os Dados (O Atalho Mágico)
+Você não precisa desenhar tudo. Use o plugin QuickOSM no QGIS:
+
+Vá em Complementos > Gerenciar e Instalar Complementos > Instale o QuickOSM.
+
+Abra o QuickOSM e pesquise:
+
+Key: highway | Value: bus_stop (Paradas)
+
+Key: route | Value: bus (Linhas de ônibus)
+
+Key: amenity | Value: school (Escolas para o Nível 6)
+
+Selecione sua cidade em "In" e clique em Run Query.
+
+📈 Guia de Execução (Nível por Nível)
+Nível 1 & 2: O Visual
+Camada Raster: No painel lateral (Navegador), procure por XYZ Tiles e dê duplo clique em OpenStreetMap. Isso será seu mapa de fundo.
+
+Simbologia: Clique com o botão direito na camada de paradas > Propriedades > Simbologia.
+
+Mude para "Simbologia baseada em regras".
+
+Crie uma regra para amenity = 'bus_stop' e outra para paradas específicas se tiver o atributo de abrigo (shelter).
+
+Nível 3 & 4: Edição e Medidas
+Criar nova camada: Camada > Criar Camada > Nova Camada GeoPackage. Escolha o tipo (Ponto ou Linha).
+
+Ativar Edição: Clique no ícone do Lápis Amarelo.
+
+Medir: Use a ferramenta de régua na barra superior ou, para algo fixo, use a ferramenta de Identificar Feições para ver o comprimento calculado automaticamente pelo QGIS no campo $length.
+
+Nível 5 & 6: Inteligência Geográfica
+Aqui é onde o QGIS "pensa":
+
+Buffer: Vetor > Ferramentas de Geoprocessamento > Buffer. Coloque 300 metros.
+
+Seleção por Localização: Vá em Vetor > Ferramentas de Investigação > Selecionar por Localização.
+
+Selecione feições de: Paradas.
+
+Que estão dentro de: Buffer das Escolas.
+
+🖼️ Nível 7: O Gran Finale (O Layout)
+Quando seus dados estiverem prontos e coloridos:
+
+Pressione Ctrl + P e dê um nome ao layout (ex: "Mapa de Transporte").
+
+Adicionar Mapa: Clique no ícone de "Adicionar Mapa" (uma folha branca com um +) e desenhe um retângulo na folha.
+
+Legenda: Clique em "Adicionar Legenda". Desmarque "Atualização Automática" nas propriedades para renomear as camadas e remover o que não importa.
+
+Escala: Adicione a barra de escala. Mude o estilo para "Traços Duplos" ou "Caixa Única" para ficar mais profissional.
+
+💡 Dica de Ouro: O Sistema de Coordenadas (SIRGAS 2000)
+Para que as medições de distância (metros) funcionem corretamente no Brasil, seu projeto deve estar em UTM (SIRGAS 2000).
+
+Olhe no canto inferior direito do QGIS (ex: EPSG:4326).
+
+Clique ali e mude para o fuso da sua região (ex: EPSG:31983 para o fuso 23S - SP/MG/RJ).
+
+Por onde você quer começar?
+Eu posso te passar agora a expressão exata para filtrar as linhas maiores que 10km ou te ensinar a configurar o Snapping (Aderência) para você não errar na hora de desenhar as ruas. Qual prefere?
